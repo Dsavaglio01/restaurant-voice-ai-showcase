@@ -66,6 +66,53 @@ The language model interprets customer requests and extracts relevant ordering a
 
 This architecture reduces reliance on unrestricted language model outputs and improves the testability of ordering behavior.
 
+## System Architecture
+
+```mermaid
+flowchart TD
+    U["Restaurant Customer"]
+    TEL["Telnyx — Telephone Integration"]
+
+    subgraph GPU["RunPod — 24 GB GPU"]
+        STT["faster-whisper — Speech Recognition"]
+        LLM["Qwen 14B — SGLang Inference"]
+        TTS["Kokoro — Speech Synthesis"]
+    end
+
+    subgraph Backend["Python / FastAPI"]
+        ROUTE["Intent Routing"]
+        SEG["Clause Segmentation"]
+        EXT["Ordering Action Extraction"]
+        VAL["Deterministic Menu Validation"]
+        STATE["Order State Management"]
+        RESP["Response Generation"]
+    end
+
+    U -->|Speech| TEL
+    TEL --> STT
+    STT --> ROUTE
+    ROUTE <--> LLM
+    ROUTE --> SEG
+    SEG --> EXT
+    EXT <--> LLM
+    EXT --> VAL
+    VAL <--> STATE
+    VAL --> RESP
+    RESP --> TTS
+    TTS --> TEL
+    TEL -->|Spoken Response| U
+
+    classDef user fill:#172554,stroke:#60a5fa,color:#ffffff
+    classDef inference fill:#312e81,stroke:#818cf8,color:#ffffff
+    classDef backend fill:#1e293b,stroke:#64748b,color:#ffffff
+    classDef deterministic fill:#064e3b,stroke:#34d399,color:#ffffff
+
+    class U,TEL user
+    class STT,LLM,TTS inference
+    class ROUTE,SEG,EXT,RESP backend
+    class VAL,STATE deterministic
+```
+
 ## Performance and Testing
 
 | Metric | Result |
