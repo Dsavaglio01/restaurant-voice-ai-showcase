@@ -131,8 +131,8 @@ The following recordings demonstrate actual telephone interactions with the impl
 | Demonstration | Recording |
 |---|---|
 | Phone ordering demonstration 1 | [Listen to Recording](https://drive.google.com/file/d/1LPI-N__s841rwYGQoXiLVMSftAkI0TyT/view?usp=sharing) |
-| Phone ordering demonstration 2 | Link pending |
-| Phone ordering demonstration 3 | Link pending |
+| Phone ordering demonstration 2 | [Listen to Recording](https://drive.google.com/file/d/17CrdOihm5blYTtE73155mS3Lyv0F9UuH/view?usp=sharing) |
+| Phone ordering demonstration 3 | [Listen to Recording](https://drive.google.com/file/d/1v57LyqC0imUVOgSA1KqNFwyo3r4tPNhi/view?usp=sharing) |
 
 ## Project Status
 
